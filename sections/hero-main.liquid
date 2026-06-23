@@ -1,0 +1,175 @@
+<section class="blazo-hero-wrapper">
+  <!-- Top Text Area -->
+  <div class="hero-text-content">
+    <div class="container">
+      <h1 class="hero-title-main">
+        KIDSWEAR <span class="italic-stroke">MANUFACTURING</span><br>
+        PARTNER FOR GROWING BRANDS
+      </h1>
+      <div class="hero-button-group">
+        <a href="#" class="btn-navy">Request Catalogue</a>
+        <a href="#" class="btn-light">Get a Quote <span class="arrow-icon">→</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panoramic Image Area -->
+  <div class="hero-visual-area">
+    <div class="panoramic-container">
+      {% if section.settings.full_image != blank %}
+        {{ section.settings.full_image | image_url: width: 2500 | image_tag: class: 'full-collage-img', loading: 'eager' }}
+      {% else %}
+        <div class="placeholder-bg"></div>
+      {% endif %}
+
+      <!-- Floating Labels positioned over the image -->
+      <div class="floating-tag tag-pos-1">Lifestyle</div>
+      <div class="floating-tag tag-pos-2">Fashion</div>
+    </div>
+    
+    <!-- Big Outline Text -->
+    <div class="blazo-giant-outline">BLAZO</div>
+  </div>
+</section>
+
+<style>
+  .blazo-hero-wrapper {
+    background: #f9fbfb;
+    padding-top: 80px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-text-content {
+    margin-bottom: 50px;
+  }
+
+  .hero-title-main {
+    font-size: clamp(32px, 5vw, 60px);
+    font-weight: 700;
+    color: #1a1a1a;
+    line-height: 1.1;
+    margin-bottom: 30px;
+    letter-spacing: -0.02em;
+  }
+
+  .italic-stroke {
+    font-style: italic;
+    color: transparent;
+    -webkit-text-stroke: 1.5px #1a1a1a;
+    font-weight: 900;
+  }
+
+  .hero-button-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .btn-navy {
+    background: #0d084d;
+    color: #fff;
+    padding: 16px 35px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 4px;
+  }
+
+  .btn-light {
+    background: #fff;
+    color: #1a1a1a;
+    border: 1px solid #ddd;
+    padding: 16px 35px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 4px;
+  }
+
+  /* Image Area Styling */
+  .hero-visual-area {
+    position: relative;
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  .panoramic-container {
+    position: relative;
+    width: 100%;
+    line-height: 0;
+  }
+
+  .full-collage-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-height: 600px;
+    object-fit: cover;
+  }
+
+  .placeholder-bg {
+    width: 100%;
+    height: 500px;
+    background: #eee;
+  }
+
+  /* Floating Tag Labels */
+  .floating-tag {
+    position: absolute;
+    background: #fff;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    z-index: 5;
+    line-height: 1;
+  }
+
+  .tag-pos-1 { top: 65%; left: 15%; transform: rotate(-10deg); }
+  .tag-pos-2 { top: 30%; left: 52%; transform: rotate(10deg); }
+
+  /* Giant BLAZO Outline */
+  .blazo-giant-outline {
+    position: absolute;
+    bottom: -4vw;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 26vw;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(255,255,255,0.85);
+    line-height: 0.8;
+    z-index: 10;
+    pointer-events: none;
+    white-space: nowrap;
+    width: 100%;
+    letter-spacing: -0.02em;
+  }
+
+  @media (max-width: 768px) {
+    .hero-title-main { font-size: 34px; padding: 0 20px; }
+    .btn-navy, .btn-light { padding: 12px 20px; font-size: 12px; }
+    .blazo-giant-outline { bottom: -2vw; font-size: 28vw; -webkit-text-stroke: 1px rgba(255,255,255,0.85); }
+    .full-collage-img { min-height: 350px; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Hero Main Final",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "full_image",
+      "label": "Panoramic Collage Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Main Final"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,72 @@
+<section class="iwt container">
+  <div class="iwt__grid {% if section.settings.layout == 'right' %}iwt__grid--reverse{% endif %}">
+    <div class="iwt__image">
+      {% if section.settings.image != blank %}
+        {{ section.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy' }}
+      {% else %}
+        {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+      {% endif %}
+    </div>
+    <div class="iwt__content">
+      <h2 class="iwt__title">{{ section.settings.title }}</h2>
+      <div class="iwt__text">{{ section.settings.text }}</div>
+      {% if section.settings.button_label != blank %}
+        <a href="{{ section.settings.button_link }}" class="button">{{ section.settings.button_label }}</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .iwt { padding: 100px 0; }
+  .iwt__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+  }
+  .iwt__grid--reverse { direction: rtl; }
+  .iwt__grid--reverse .iwt__content { direction: ltr; }
+  
+  .iwt__image img { width: 100%; height: auto; }
+  .iwt__title {
+    font-size: 48px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    line-height: 1;
+  }
+  .iwt__text {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    opacity: 0.8;
+  }
+
+  @media (max-width: 768px) {
+    .iwt__grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Image with Text",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Image Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Crafted with Precision" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Every piece in our collection is designed with a focus on durability and modern aesthetics.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button Label", "default": "Read More" },
+    { "type": "url", "id": "button_link", "label": "Button Link" }
+  ],
+  "presets": [{ "name": "Image with Text" }]
+}
+{% endschema %}

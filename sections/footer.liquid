@@ -1,0 +1,103 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__col">
+        <h3 class="footer__logo">{{ shop.name }}</h3>
+        <p>Built for the bold. Designed for the future.</p>
+      </div>
+      
+      <div class="footer__col">
+        <h4 class="footer__title">Quick Links</h4>
+        <ul class="footer__menu">
+          {% for link in linklists.main-menu.links %}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__title">Newsletter</h4>
+        {% form 'customer' %}
+          <div class="footer__newsletter">
+            <input type="email" name="contact[email]" placeholder="Email address" required>
+            <button type="submit" class="button">Join</button>
+          </div>
+        {% endform %}
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--black);
+    color: var(--white);
+    padding: 80px 0 40px;
+    margin-top: 100px;
+  }
+  .footer__grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+  }
+  .footer__logo {
+    font-size: 24px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .footer__title {
+    font-size: 14px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+  .footer__menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .footer__menu li { margin-bottom: 10px; }
+  .footer__menu a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 14px;
+    opacity: 0.7;
+    transition: 0.3s;
+  }
+  .footer__menu a:hover { opacity: 1; }
+
+  .footer__newsletter {
+    display: flex;
+    gap: 10px;
+  }
+  .footer__newsletter input {
+    flex: 1;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+  }
+  .footer__bottom {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 12px;
+    text-align: center;
+    opacity: 0.5;
+  }
+
+  @media (max-width: 768px) {
+    .footer__grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": []
+}
+{% endschema %}

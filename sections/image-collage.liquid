@@ -1,0 +1,40 @@
+<section class="collage">
+  <div class="collage__grid">
+    <div class="collage__item"><img src="https://placehold.jp/400x600.png" alt="Kid 1"></div>
+    <div class="collage__item"><img src="https://placehold.jp/400x600.png" alt="Kid 2"></div>
+    <div class="collage__item"><img src="https://placehold.jp/400x600.png" alt="Kid 3"></div>
+    <div class="collage__item"><img src="https://placehold.jp/400x600.png" alt="Kid 4"></div>
+    <div class="collage__item"><img src="https://placehold.jp/400x600.png" alt="Kid 5"></div>
+  </div>
+  
+  <div class="collage__overlay-text">
+    BLAZO
+  </div>
+</section>
+
+<style>
+  .collage { position: relative; width: 100%; overflow: hidden; padding-bottom: 50px; }
+  .collage__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; }
+  .collage__item img { width: 100%; height: auto; display: block; }
+  
+  .collage__overlay-text {
+    position: absolute;
+    bottom: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 20vw;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(255,255,255,0.8);
+    line-height: 1;
+    pointer-events: none;
+    z-index: 10;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Image Collage",
+  "presets": [{"name": "Image Collage"}]
+}
+{% endschema %}

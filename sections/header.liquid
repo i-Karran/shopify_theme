@@ -1,0 +1,189 @@
+<header class="main-header">
+  <div class="container header-flex">
+    
+    <!-- Hamburger Menu (Mobile Only) -->
+    <button class="menu-toggle" aria-label="Open Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- Logo Area -->
+    <div class="header-logo">
+       <a href="/" class="logo-link">
+         <div class="logo-svg">
+           <svg width="45" height="45" viewBox="0 0 57 57" fill="none" xmlns="http://www.w3.org/2000/svg">
+             <path fill-rule="evenodd" clip-rule="evenodd" d="M24.7417 0.149004C20.4759 0.676506 16.1439 2.27069 12.5893 4.62088C9.80377 6.46251 8.50947 7.60389 6.52439 9.96862C3.59845 13.454 1.82513 16.8892 0.592744 21.4582C0.0608346 23.4303 0.0139016 23.9585 0.00178274 28.1172C-0.0107768 32.3249 0.029105 32.7949 0.58393 34.98C2.58068 42.8434 7.81362 49.5295 14.8525 53.2106C24.0728 58.0324 34.9604 57.5033 43.4987 51.8191C49.8444 47.5947 54.0615 41.3374 55.6513 33.7875C56.6144 29.2136 56.1964 23.252 54.6014 18.8112C51.725 10.8037 45.3945 4.47325 37.387 1.59688C33.8056 0.310516 28.4213 -0.306006 24.7417 0.149004ZM30.8426 4.99612C33.6855 5.39142 35.7922 6.03416 38.327 7.2791C44.6842 10.4016 49.2356 16.1711 50.8249 23.1216C51.4707 25.9455 51.4714 30.5066 50.8262 33.3268C49.2279 40.3159 44.6017 46.1722 38.2281 49.2746C34.6195 51.0312 32.0834 51.5836 27.7505 51.5565C23.7837 51.5318 21.2817 50.9732 17.9576 49.37C5.14438 43.1905 0.675374 27.2176 8.45681 15.4126C13.3804 7.94344 22.2754 3.8045 30.8426 4.99612ZM17.0639 16.5492V18.8628H18.2758H19.4876V21.9476V25.0324H18.2758H17.0639V23.8205V22.6086H14.6359H12.2079L12.2672 27.5113L12.3265 32.4139H14.6401H16.9537L17.0198 31.1469L17.0859 29.88H18.2868H19.4876V33.6258V37.3716H18.2758H17.0639V39.8126V42.2534L26.153 42.1613C35.5899 42.0658 35.9469 42.033 38.2673 41.0509C39.3961 40.5732 41.1111 38.9189 41.7 37.7394C42.7321 35.673 42.8535 32.5089 41.9788 30.4685C41.4577 29.2526 40.4575 28.1051 39.4433 27.5586C39.0112 27.326 38.6575 27.0805 38.6575 27.0129C38.6575 26.9454 38.9535 26.7154 39.3153 26.5017C40.1017 26.0372 41.1311 24.5893 41.5176 23.4038C41.9869 21.9643 41.7023 19.7265 40.8339 18.0259C39.9289 16.2537 38.7721 15.3062 36.7522 14.6822C35.3982 14.264 34.7242 14.2356 26.185 14.2356H17.0639V16.5492ZM34.5594 19.3903C35.6532 19.8473 36.0134 20.5083 36.0134 22.0578C36.0134 24.7303 35.3539 25.0324 29.5203 25.0324H25.2166V22.0578V19.0831H29.5203C32.7025 19.0831 34.0158 19.1631 34.5594 19.3903ZM35.0723 30.3127C36.3162 30.8772 36.8928 31.8505 36.8939 33.3861C36.895 34.9924 36.1465 36.2798 34.8452 36.9098C33.9757 37.3307 33.507 37.3716 29.5538 37.3716H25.2166V33.6258V29.88L29.6785 29.8848C33.6015 29.889 34.2531 29.9408 35.0723 30.3127Z" fill="#0B0045"/>
+           </svg>
+         </div>
+         <span class="logo-text">BLAZO</span>
+       </a>
+    </div>
+
+    <!-- Desktop Nav -->
+    <nav class="header-nav">
+      <a href="#">About</a>
+      <a href="#">Shop</a>
+      <a href="#">Blog</a>
+      <a href="#">Contact</a>
+      <a href="#">B2B</a>
+    </nav>
+
+    <!-- Header Actions -->
+    <div class="header-right">
+      <a href="#" class="user-icon">{% render 'icon-user' %}</a>
+      <a href="#" class="btn-download">Download Catalogue</a>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu">
+     <nav class="mobile-nav">
+        <a href="#">About</a>
+        <a href="#">Shop</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact</a>
+        <a href="#">B2B</a>
+        <a href="#" class="mobile-btn">Download Catalogue</a>
+     </nav>
+  </div>
+</header>
+
+<style>
+  .main-header { 
+    padding: 12px 0; 
+    background: #fff; 
+    border-bottom: 1px solid #f0f0f0; 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000;
+  }
+  
+  .header-flex { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+  }
+
+  /* Alignment Fix: Logo & SVG */
+  .logo-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  
+  .logo-svg {
+    display: flex;
+    align-items: center;
+    line-height: 0;
+  }
+
+  .logo-text { 
+    font-size: 22px; 
+    font-weight: 800; 
+    letter-spacing: -0.5px; 
+    color: #0d084d; 
+  }
+
+  .header-nav { display: flex; gap: 30px; }
+  .header-nav a { text-decoration: none; color: #444; font-size: 14px; font-weight: 500; transition: 0.3s; }
+  .header-nav a:hover { color: #0d084d; }
+
+  .header-right { display: flex; align-items: center; gap: 20px; }
+  
+  .btn-download { 
+    background: #0d084d; 
+    color: #fff; 
+    padding: 12px 24px; 
+    text-decoration: none; 
+    font-size: 13px; 
+    font-weight: 600;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  /* Mobile Toggle Styles */
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+  }
+  
+  .menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background: #0d084d;
+    transition: 0.3s;
+  }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #fff;
+    padding: 40px 20px;
+    z-index: 999;
+  }
+
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    align-items: center;
+  }
+
+  .mobile-nav a {
+    font-size: 20px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #0d084d;
+  }
+
+  .mobile-btn {
+    margin-top: 20px;
+    background: #0d084d;
+    color: #fff !important;
+    padding: 15px 40px;
+    border-radius: 4px;
+  }
+
+  /* RESPONSIVE DESIGN */
+  @media (max-width: 990px) {
+    .header-nav, .header-right .btn-download { display: none; }
+    .menu-toggle { display: flex; }
+    
+    .logo-text { font-size: 18px; }
+    .logo-svg svg { width: 35px; height: 35px; }
+
+    .main-header.menu-open .mobile-menu {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const toggle = document.querySelector('.menu-toggle');
+    const header = document.querySelector('.main-header');
+
+    toggle.addEventListener('click', function() {
+      header.classList.toggle('menu-open');
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": []
+}
+{% endschema %}

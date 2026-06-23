@@ -1,0 +1,22 @@
+<section style="padding: 20px; background: #000; color: #fff; text-align: center;">
+  <marquee>{{ section.settings.text }}</marquee>
+</section>
+
+{% schema %}
+{
+  "name": "Marquee",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Welcome to Blazo"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marquee"
+    }
+  ]
+}
+{% endschema %}

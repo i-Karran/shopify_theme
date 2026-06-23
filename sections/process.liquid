@@ -1,0 +1,46 @@
+<section class="process">
+  <div class="container">
+    <h2 class="process__title">OUR MANUFACTURING PROCESS</h2>
+    <div class="process__grid">
+      {% assign steps = "Design,Sampling,Production,QC,Packaging,Dispatch" | split: "," %}
+      {% for step in steps %}
+        <div class="process__step">
+          <div class="process__icon">
+            <!-- Replace with actual SVGs from Figma -->
+            <span class="process__number">0{{ forloop.index }}</span>
+          </div>
+          <h4 class="process__step-title">{{ step }}</h4>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .process { background: #343e48; color: #fff; padding: 80px 0; text-align: center; }
+  .process__title { margin-bottom: 60px; font-size: 28px; text-transform: uppercase; letter-spacing: 2px; }
+  .process__grid { display: flex; justify-content: space-between; position: relative; }
+  .process__grid::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    left: 10%;
+    right: 10%;
+    border-top: 1px dashed rgba(255,255,255,0.3);
+    z-index: 1;
+  }
+  .process__step { position: relative; z-index: 2; width: 15%; }
+  .process__icon { 
+    width: 60px; height: 60px; background: #fff; border-radius: 50%; 
+    margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;
+    color: #333; font-weight: bold;
+  }
+  .process__step-title { font-size: 14px; text-transform: uppercase; }
+</style>
+
+{% schema %}
+{
+  "name": "Process Steps",
+  "presets": [{"name": "Process Steps"}]
+}
+{% endschema %}
